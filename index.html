@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Computer Programming in C | Notes Portal</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  font-family:'Poppins',sans-serif;
+  background:linear-gradient(120deg,#0f2027,#203a43,#2c5364);
+  color:#fff;
+}
+
+/* HEADER */
+header{
+  padding:20px;
+  text-align:center;
+  background:rgba(0,0,0,0.6);
+}
+header h1{font-size:2rem}
+header p{font-size:.95rem;color:#ddd}
+
+/* NAV */
+nav{
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  background:#000;
+  padding:10px;
+  flex-wrap:wrap;
+}
+nav button{
+  background:#00c6ff;
+  border:none;
+  padding:10px 18px;
+  border-radius:20px;
+  cursor:pointer;
+  font-weight:600;
+}
+
+/* LAYOUT */
+.container{padding:15px}
+
+.layout{
+  display:grid;
+  grid-template-columns:220px 1fr 220px;
+  gap:15px;
+}
+
+/* LEFT & RIGHT SPACE */
+.side-space{
+  min-height:500px;
+}
+
+/* MAIN CONTENT */
+main{
+  background:rgba(255,255,255,0.03);
+  border-radius:18px;
+  padding:15px;
+}
+
+/* SEARCH */
+.search-box{
+  max-width:400px;
+  margin:15px auto;
+}
+.search-box input{
+  width:100%;
+  padding:12px;
+  border-radius:25px;
+  border:none;
+  outline:none;
+}
+
+/* UNITS */
+.chapter-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+  gap:15px;
+}
+.card{
+  background:rgba(255,255,255,0.12);
+  padding:16px;
+  border-radius:14px;
+  text-align:center;
+  cursor:pointer;
+}
+.card:hover{background:rgba(255,255,255,0.2)}
+
+.hidden{display:none}
+
+/* FULL PAGE VIEWER */
+.viewer-wrapper{
+  position:fixed;
+  inset:0;
+  background:#000;
+  z-index:9999;
+}
+.viewer-wrapper iframe{
+  width:100%;
+  height:100%;
+  border:none;
+  background:#fff;
+}
+.close-btn{
+  position:absolute;
+  top:10px;
+  right:10px;
+  background:crimson;
+  color:#fff;
+  border:none;
+  padding:8px 16px;
+  border-radius:20px;
+  cursor:pointer;
+  z-index:10000;
+}
+
+/* FOOTER */
+footer{
+  text-align:center;
+  padding:15px;
+  background:#000;
+  font-size:.85rem;
+  margin-top:30px;
+}
+
+/* MOBILE */
+@media(max-width:900px){
+  .layout{grid-template-columns:1fr}
+  .side-space{display:none}
+  nav button{width:100%;max-width:220px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Computer Programming in C</h1>
+  <p>Civil Engineering – 3rd Semester | Notes Portal</p>
+</header>
+
+<nav>
+  <button onclick="showSection('notes')">Notes</button>
+  <button onclick="showSection('questions')">Old Questions</button>
+  <button onclick="showSection('syllabus')">Syllabus</button>
+</nav>
+
+<div class="container">
+  <div class="layout">
+
+    <!-- LEFT SPACE -->
+    <aside class="side-space"></aside>
+
+    <!-- MAIN -->
+    <main>
+
+      <!-- NOTES -->
+      <div id="notes" class="section">
+        <div class="search-box">
+          <input type="text" placeholder="Search Unit..." onkeyup="searchUnits(this.value)">
+        </div>
+        <div class="chapter-grid" id="unitGrid">
+          <div class="card" data-name="unit 1" onclick="openFile('1YjCDS-46WrU0GDKKnXpum9oULO_Ve2TX')">Unit 1</div>
+          <div class="card" data-name="unit 2" onclick="openFile('168IoKQwQ7f_SFhTv2_Krhr3VvgKLzCin')">Unit 2</div>
+          <div class="card" data-name="unit 3" onclick="openFile('1Dw53VyN2oRgn0iUTyYMGT1dRggQnTP2t')">Unit 3</div>
+          <div class="card" data-name="unit 4" onclick="openFile('1S2Nb3CNr2nvnM0mVAfsJC2_8xWywjz8n')">Unit 4</div>
+          <div class="card" data-name="unit 5" onclick="openFile('1BqASE0hzyzjwnkTmr_Wtcm8NnfYyl6KX')">Unit 5</div>
+          <div class="card" data-name="unit 6" onclick="openFile('1x5s3uA2ZMhVzLVnEDLnUM9JymGEPhusb')">Unit 6</div>
+          <div class="card" data-name="unit 7" onclick="openFile('1wDx1dIO3EU0w01CJ-tjX7BXixrtr6uUD')">Unit 7</div>
+          <div class="card" data-name="unit 8" onclick="openFile('12MWihUjlgRTaXAlp2bXtD5SX18C_T04w')">Unit 8</div>
+          <div class="card" data-name="unit 9" onclick="openFile('1AWnznVtCl9O297g0UoZHH0IgnqDfCOIe')">Unit 9</div>
+          <div class="card" data-name="unit 10" onclick="openFile('1xe64MJ9UmRTyE5seEAg0eTmUoMX9FTzY')">Unit 10</div>
+          <div class="card" data-name="unit 11" onclick="openFile('1x7MzJDb9VRbdAAPhksJnGDEgKfWfH1sw')">Unit 11</div>
+          <div class="card" data-name="unit 12" onclick="openFile('19si0qfZ4ZXsfVLBcmOqxlyYc_p4y_kGS')">Unit 12</div>
+        </div>
+      </div>
+
+      <!-- QUESTIONS -->
+      <div id="questions" class="section hidden">
+        <div class="card" onclick="openFile('1BO0yYxYzCS8Y9kRwcB5WrR53CKPOBjLL')">Open Old Questions</div>
+      </div>
+
+      <!-- SYLLABUS -->
+      <div id="syllabus" class="section hidden">
+        <div class="card" onclick="openFile('1ew7KFcOrie7mBT5XersWvLaNsGQO7k7K')">Open Syllabus</div>
+      </div>
+
+    </main>
+
+    <!-- RIGHT SPACE -->
+    <aside class="side-space"></aside>
+
+  </div>
+</div>
+
+<!-- FULL PAGE VIEW -->
+<div class="viewer-wrapper hidden" id="viewerWrap">
+  <button class="close-btn" onclick="closeViewer()">✖ Close</button>
+  <iframe id="viewer"></iframe>
+</div>
+
+<footer>
+© All Rights Reserved | Er. Jaya Raj Joshi | HWIC <br>
+👁 Visitors: <span id="count">0</span>
+</footer>
+
+<script>
+// Disable right click
+document.addEventListener('contextmenu',e=>e.preventDefault());
+
+// Disable Ctrl keys
+document.addEventListener('keydown',e=>{
+  if(e.ctrlKey && ['s','u','p'].includes(e.key.toLowerCase())){
+    e.preventDefault();
+    alert('Action disabled');
+  }
+});
+
+// Navigation
+function showSection(id){
+  document.querySelectorAll('.section').forEach(s=>s.classList.add('hidden'));
+  document.getElementById(id).classList.remove('hidden');
+}
+
+// Open file
+function openFile(id){
+  const v=document.getElementById('viewer');
+  document.getElementById('viewerWrap').classList.remove('hidden');
+  v.src=`https://drive.google.com/file/d/${id}/preview`;
+}
+
+// Close viewer
+function closeViewer(){
+  document.getElementById('viewerWrap').classList.add('hidden');
+  document.getElementById('viewer').src='';
+}
+
+// Search
+function searchUnits(val){
+  val=val.toLowerCase();
+  document.querySelectorAll('#unitGrid .card').forEach(c=>{
+    c.style.display=c.dataset.name.includes(val)?'block':'none';
+  });
+}
+
+// Visitor counter
+let c=localStorage.getItem('visitCount');
+c=c?Number(c)+1:1;
+localStorage.setItem('visitCount',c);
+document.getElementById('count').innerText=c;
+</script>
+
+</body>
+</html>
+
